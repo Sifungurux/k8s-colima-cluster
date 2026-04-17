@@ -25,9 +25,14 @@ postgresql:
     storageSize: 5Gi
 
 # ── Zabbix Server ────────────────────────────────────────────────────────────
+# CacheSize: shared memory for config cache — default 8M is too small for 300+ hosts.
+# Each host with Linux template needs ~100KB; 128M covers ~300 hosts comfortably.
 zabbixServer:
   enabled: true
   replicaCount: 1
+  extraEnv:
+    - name: ZBX_CACHESIZE
+      value: "128M"
 
 # ── Zabbix Web Frontend ──────────────────────────────────────────────────────
 zabbixWeb:
